@@ -5,7 +5,9 @@ import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
 import com.hmdp.entity.Shop;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.concurrent.ExecutorService;
@@ -16,6 +18,8 @@ import java.util.function.Function;
 import static com.hmdp.utils.RedisConstants.*;
 import static com.hmdp.utils.RedisConstants.LOCK_SHOP_KEY;
 
+@Slf4j
+@Component
 public class CacheClient {
 
     private final StringRedisTemplate stringRedisTemplate;
@@ -39,6 +43,7 @@ public class CacheClient {
 
     public <R,ID> R queryWithPassThrough(
             String keyPrefix, ID id, Class<R> type, Function<ID,R> dbFallback,Long time,TimeUnit unit){
+
         String key=keyPrefix+id;
 
         //1.redis查询
@@ -47,7 +52,7 @@ public class CacheClient {
         if(StrUtil.isNotBlank(json)){
             return JSONUtil.toBean(json, type);
         }
-        //如果为空值
+        //如果不为空值
         if(json!=null){
             return null;
         }
@@ -88,7 +93,7 @@ public class CacheClient {
         LocalDateTime expireTime = redisData.getExpireTime();
 
         //判断是否过期
-        if(expireTime.isAfter(LocalDateTime.now())){
+        if(expireTime!=null&&expireTime.isAfter(LocalDateTime.now())){
             //未过期，返回店铺对象
             return r;
         }
