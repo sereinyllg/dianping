@@ -169,7 +169,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
                 //已签到
                 count++;
             }
-            //数字向右移动一位，舍弃最后一位
+        //数字向右移动一位，舍弃最后一位 无符号右移赋值
          num >>>= 1;
         }
         return Result.ok(count);

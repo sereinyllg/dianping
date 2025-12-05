@@ -263,7 +263,8 @@ public class ShopServiceImpl extends ServiceImpl<ShopMapper, Shop> implements IS
         if(results==null){
             return Result.ok(Collections.emptyList());
         }
-        List<GeoResult<RedisGeoCommands.GeoLocation<String>>> list = results.getContent();//没有下一页
+        List<GeoResult<RedisGeoCommands.GeoLocation<String>>> list = results.getContent();
+        //没有下一页
         if(list.size()<=from){
             return Result.ok(Collections.emptyList());
         }

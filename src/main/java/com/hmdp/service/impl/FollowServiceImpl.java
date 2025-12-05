@@ -1,6 +1,7 @@
 package com.hmdp.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.BooleanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.hmdp.dto.Result;
 import com.hmdp.dto.UserDTO;
@@ -69,9 +70,13 @@ public class FollowServiceImpl extends ServiceImpl<FollowMapper, Follow> impleme
         //获取登录用户
         Long userId = UserHolder.getUser().getId();
         //查询是否关注
+        //从数据库查：
         Integer count = query().eq("user_id", userId).eq("follow_user_id", followUserId).count();
-
         return Result.ok(count>0);
+        /*//从redis中查：
+        String key="follows:"+userId;
+        Boolean isFollow = stringRedisTemplate.opsForSet().isMember(key, followUserId.toString());
+        return Result.ok(BooleanUtil.isTrue(isFollow));*/
     }
 
     @Override

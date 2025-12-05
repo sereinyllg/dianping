@@ -185,6 +185,7 @@ public class BlogServiceImpl extends ServiceImpl<BlogMapper, Blog> implements IB
         //解析数据:blogId,minTime,offset->滚动分页查询
         List<Long> ids = new ArrayList<>(typedTuples.size());
         long minTime=0;
+        //最小元素的个数
         int os=1;
         for (ZSetOperations.TypedTuple<String> tuple : typedTuples) {
             ids.add(Long.valueOf(tuple.getValue()));
